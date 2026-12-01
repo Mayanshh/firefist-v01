@@ -18,7 +18,7 @@ const FALLBACK_FOOTER_DATA: FooterData = {
       city: 'Mumbai',
       addressLine1: '4375 30th St',
       addressLine2: 'Maharashtra, NSK 422400, India',
-      timeZone: 'Asia/kolkatta',
+      timeZone: 'Asia/Kolkata',
     },
   ],
   taglinePrimary: 'Shaping the next generation',
@@ -71,7 +71,7 @@ export async function getFooterData(): Promise<FooterData> {
       depth: 0,
     })
 
-    const locations: FooterData['locations'] =
+    const locations =
       doc.locations
         ?.map((loc, idx) => {
           const city = loc.city?.trim()
@@ -88,11 +88,9 @@ export async function getFooterData(): Promise<FooterData> {
             timeZone,
           }
         })
-        .filter(
-          (item): item is FooterData['locations'][number] => Boolean(item),
-        ) ?? []
+        .filter((item): item is NonNullable<typeof item> => item !== null) ?? []
 
-    const navLinks: FooterData['navLinks'] =
+    const navLinks =
       doc.navLinks
         ?.map((link, idx) => {
           const label = link.label?.trim()
@@ -105,11 +103,9 @@ export async function getFooterData(): Promise<FooterData> {
             href,
           }
         })
-        .filter(
-          (item): item is FooterData['navLinks'][number] => Boolean(item),
-        ) ?? []
+        .filter((item): item is NonNullable<typeof item> => item !== null) ?? []
 
-    const socialLinks: FooterData['socialLinks'] =
+    const socialLinks =
       doc.socialLinks
         ?.map((link, idx) => {
           const label = link.label?.trim()
@@ -123,11 +119,9 @@ export async function getFooterData(): Promise<FooterData> {
             external: typeof link.external === 'boolean' ? link.external : true,
           }
         })
-        .filter(
-          (item): item is FooterData['socialLinks'][number] => Boolean(item),
-        ) ?? []
+        .filter((item): item is NonNullable<typeof item> => item !== null) ?? []
 
-    const legalLinks: FooterData['legalLinks'] =
+    const legalLinks =
       doc.legalLinks
         ?.map((link, idx) => {
           const label = link.label?.trim()
@@ -140,9 +134,7 @@ export async function getFooterData(): Promise<FooterData> {
             href,
           }
         })
-        .filter(
-          (item): item is FooterData['legalLinks'][number] => Boolean(item),
-        ) ?? []
+        .filter((item): item is NonNullable<typeof item> => item !== null) ?? []
 
     return {
       locationsHeading:
