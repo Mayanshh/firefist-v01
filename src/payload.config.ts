@@ -1,4 +1,4 @@
-import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { mongooseAdapter } from '@payloadcms/db-mongodb'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -33,10 +33,11 @@ export default buildConfig({
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
-  db: sqliteAdapter({
-    client: {
-      url: process.env.DATABASE_URL || '',
-    },
+  db: mongooseAdapter({
+    url: process.env.DATABASE_URI || '',
+    // connectOptions: {
+    //   maxPoolSize: 5, // keeps connections low on Vercel serverless + Atlas free M0 tier
+    // },
   }),
   sharp,
   plugins: [],

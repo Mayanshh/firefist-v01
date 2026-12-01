@@ -86,7 +86,7 @@ export interface Config {
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: number;
+    defaultIDType: string;
   };
   fallbackLocale: null;
   globals: {
@@ -140,7 +140,7 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: number;
+  id: string;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -166,7 +166,7 @@ export interface User {
  * via the `definition` "media".
  */
 export interface Media {
-  id: number;
+  id: string;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -185,7 +185,7 @@ export interface Media {
  * via the `definition` "works".
  */
 export interface Work {
-  id: number;
+  id: string;
   title: string;
   slug: string;
   tagline: string;
@@ -193,18 +193,18 @@ export interface Work {
    * Optional custom link; defaults to /works/<slug>
    */
   hrefOverride?: string | null;
-  coverImage?: (number | null) | Media;
+  coverImage?: (string | null) | Media;
   coverSrcFallback?: string | null;
   coverAlt?: string | null;
-  heroImage?: (number | null) | Media;
+  heroImage?: (string | null) | Media;
   heroSrcFallback?: string | null;
   heroAlt?: string | null;
-  bannerImage?: (number | null) | Media;
+  bannerImage?: (string | null) | Media;
   bannerSrcFallback?: string | null;
   bannerAlt?: string | null;
   gallery?:
     | {
-        image?: (number | null) | Media;
+        image?: (string | null) | Media;
         srcFallback?: string | null;
         alt: string;
         ratio?: string | null;
@@ -218,7 +218,7 @@ export interface Work {
         id?: string | null;
       }[]
     | null;
-  scopeThumb?: (number | null) | Media;
+  scopeThumb?: (string | null) | Media;
   scopeThumbFallback?: string | null;
   scopeThumbAlt?: string | null;
   scopeItems?:
@@ -240,7 +240,7 @@ export interface Work {
           | null;
         images?:
           | {
-              image?: (number | null) | Media;
+              image?: (string | null) | Media;
               srcFallback?: string | null;
               alt: string;
               ratio?: string | null;
@@ -258,7 +258,7 @@ export interface Work {
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: number;
+  id: string;
   key: string;
   data:
     | {
@@ -275,24 +275,24 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: number;
+  id: string;
   document?:
     | ({
         relationTo: 'users';
-        value: number | User;
+        value: string | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: number | Media;
+        value: string | Media;
       } | null)
     | ({
         relationTo: 'works';
-        value: number | Work;
+        value: string | Work;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -302,10 +302,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: number;
+  id: string;
   user: {
     relationTo: 'users';
-    value: number | User;
+    value: string | User;
   };
   key?: string | null;
   value?:
@@ -325,7 +325,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: number;
+  id: string;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -486,15 +486,15 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  * via the `definition` "hero".
  */
 export interface Hero {
-  id: number;
+  id: string;
   headlineLines: {
     line: string;
     id?: string | null;
   }[];
   media?: {
-    image?: (number | null) | Media;
+    image?: (string | null) | Media;
     imageAlt?: string | null;
-    video?: (number | null) | Media;
+    video?: (string | null) | Media;
     videoLabel?: string | null;
   };
   updatedAt?: string | null;
@@ -505,7 +505,7 @@ export interface Hero {
  * via the `definition` "about".
  */
 export interface About {
-  id: number;
+  id: string;
   heading: string;
   brandNames: {
     name: string;
@@ -525,7 +525,7 @@ export interface About {
  * via the `definition` "work".
  */
 export interface Work1 {
-  id: number;
+  id: string;
   heading: string;
   rows: {
     rowKey?: string | null;
@@ -533,7 +533,7 @@ export interface Work1 {
     projects: {
       projectKey?: string | null;
       brandName: string;
-      video?: (number | null) | Media;
+      video?: (string | null) | Media;
       videoSrcFallback?: string | null;
       tags: {
         label: string;
@@ -548,7 +548,7 @@ export interface Work1 {
     items: {
       itemKey?: string | null;
       title: string;
-      image?: (number | null) | Media;
+      image?: (string | null) | Media;
       imageSrcFallback?: string | null;
       href: string;
       id?: string | null;
@@ -562,7 +562,7 @@ export interface Work1 {
  * via the `definition` "testimonials".
  */
 export interface Testimonial {
-  id: number;
+  id: string;
   label: string;
   slides: {
     slideKey?: string | null;
@@ -571,14 +571,14 @@ export interface Testimonial {
     author: {
       name: string;
       role: string;
-      avatar?: (number | null) | Media;
+      avatar?: (string | null) | Media;
       avatarSrcFallback?: string | null;
     };
     media: {
       type: 'video' | 'image';
-      file?: (number | null) | Media;
+      file?: (string | null) | Media;
       srcFallback?: string | null;
-      poster?: (number | null) | Media;
+      poster?: (string | null) | Media;
       posterFallback?: string | null;
     };
     id?: string | null;
@@ -591,7 +591,7 @@ export interface Testimonial {
  * via the `definition` "navigation".
  */
 export interface Navigation {
-  id: number;
+  id: string;
   brand: {
     name: string;
     href: string;
@@ -614,7 +614,7 @@ export interface Navigation {
  * via the `definition` "footer".
  */
 export interface Footer {
-  id: number;
+  id: string;
   locationsHeading: string;
   locations: {
     locationKey?: string | null;
@@ -655,11 +655,11 @@ export interface Footer {
  * via the `definition` "about-page".
  */
 export interface AboutPage {
-  id: number;
+  id: string;
   scenes: {
     word: string;
     cards: {
-      image?: (number | null) | Media;
+      image?: (string | null) | Media;
       srcFallback?: string | null;
       x: number;
       y: number;
@@ -676,7 +676,7 @@ export interface AboutPage {
     muted?: boolean | null;
     id?: string | null;
   }[];
-  statementVideo?: (number | null) | Media;
+  statementVideo?: (string | null) | Media;
   statementVideoFallback?: string | null;
   industriesIntro: {
     t: string;
@@ -685,7 +685,7 @@ export interface AboutPage {
   }[];
   industries: {
     label: string;
-    image?: (number | null) | Media;
+    image?: (string | null) | Media;
     srcFallback?: string | null;
     id?: string | null;
   }[];
@@ -695,7 +695,7 @@ export interface AboutPage {
   }[];
   services: {
     title: string;
-    video?: (number | null) | Media;
+    video?: (string | null) | Media;
     videoFallback?: string | null;
     items: {
       label: string;
@@ -711,7 +711,7 @@ export interface AboutPage {
   team: {
     name: string;
     role: string;
-    image?: (number | null) | Media;
+    image?: (string | null) | Media;
     srcFallback?: string | null;
     href?: string | null;
     id?: string | null;
@@ -720,11 +720,11 @@ export interface AboutPage {
     line: string;
     id?: string | null;
   }[];
-  rosterBg?: (number | null) | Media;
+  rosterBg?: (string | null) | Media;
   rosterBgFallback?: string | null;
   roster: {
     label: string;
-    image?: (number | null) | Media;
+    image?: (string | null) | Media;
     srcFallback?: string | null;
     id?: string | null;
   }[];
