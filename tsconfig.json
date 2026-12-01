@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
     "lib": [
       "DOM",
       "DOM.Iterable",
@@ -23,11 +24,23 @@
       }
     ],
     "paths": {
-      "@/*": [
-        "./src/*"
-      ],
       "@payload-config": [
         "./src/payload.config.ts"
+      ],
+      "@/components/*": [
+        "./src/app/(frontend)/components/*"
+      ],
+      "@/sections/*": [
+        "./src/app/(frontend)/sections/*"
+      ],
+      "@/lib/*": [
+        "./src/app/(frontend)/lib/*"
+      ],
+      "@/types/*": [
+        "./src/app/(frontend)/types/*"
+      ],
+      "@/*": [
+        "./src/*"
       ]
     },
     "target": "ES2022"

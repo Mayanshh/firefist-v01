@@ -69,6 +69,7 @@ export interface Config {
   collections: {
     users: User;
     media: Media;
+    works: Work;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -78,17 +79,34 @@ export interface Config {
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
     media: MediaSelect<false> | MediaSelect<true>;
+    works: WorksSelect<false> | WorksSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
     'payload-migrations': PayloadMigrationsSelect<false> | PayloadMigrationsSelect<true>;
   };
   db: {
-    defaultIDType: string;
+    defaultIDType: number;
   };
   fallbackLocale: null;
-  globals: {};
-  globalsSelect: {};
+  globals: {
+    hero: Hero;
+    about: About;
+    work: Work1;
+    testimonials: Testimonial;
+    navigation: Navigation;
+    footer: Footer;
+    'about-page': AboutPage;
+  };
+  globalsSelect: {
+    hero: HeroSelect<false> | HeroSelect<true>;
+    about: AboutSelect<false> | AboutSelect<true>;
+    work: WorkSelect<false> | WorkSelect<true>;
+    testimonials: TestimonialsSelect<false> | TestimonialsSelect<true>;
+    navigation: NavigationSelect<false> | NavigationSelect<true>;
+    footer: FooterSelect<false> | FooterSelect<true>;
+    'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+  };
   locale: null;
   widgets: {
     collections: CollectionsWidget;
@@ -122,7 +140,7 @@ export interface UserAuthOperations {
  * via the `definition` "users".
  */
 export interface User {
-  id: string;
+  id: number;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -148,7 +166,7 @@ export interface User {
  * via the `definition` "media".
  */
 export interface Media {
-  id: string;
+  id: number;
   alt: string;
   updatedAt: string;
   createdAt: string;
@@ -164,10 +182,83 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works".
+ */
+export interface Work {
+  id: number;
+  title: string;
+  slug: string;
+  tagline: string;
+  /**
+   * Optional custom link; defaults to /works/<slug>
+   */
+  hrefOverride?: string | null;
+  coverImage?: (number | null) | Media;
+  coverSrcFallback?: string | null;
+  coverAlt?: string | null;
+  heroImage?: (number | null) | Media;
+  heroSrcFallback?: string | null;
+  heroAlt?: string | null;
+  bannerImage?: (number | null) | Media;
+  bannerSrcFallback?: string | null;
+  bannerAlt?: string | null;
+  gallery?:
+    | {
+        image?: (number | null) | Media;
+        srcFallback?: string | null;
+        alt: string;
+        ratio?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  overviewHeading?: string | null;
+  overviewParagraphs?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  scopeThumb?: (number | null) | Media;
+  scopeThumbFallback?: string | null;
+  scopeThumbAlt?: string | null;
+  scopeItems?:
+    | {
+        label: string;
+        id?: string | null;
+      }[]
+    | null;
+  sections?:
+    | {
+        sectionKey: string;
+        label: string;
+        layout: 'split' | 'full' | 'trio';
+        paragraphs?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        images?:
+          | {
+              image?: (number | null) | Media;
+              srcFallback?: string | null;
+              alt: string;
+              ratio?: string | null;
+              id?: string | null;
+            }[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
-  id: string;
+  id: number;
   key: string;
   data:
     | {
@@ -184,20 +275,24 @@ export interface PayloadKv {
  * via the `definition` "payload-locked-documents".
  */
 export interface PayloadLockedDocument {
-  id: string;
+  id: number;
   document?:
     | ({
         relationTo: 'users';
-        value: string | User;
+        value: number | User;
       } | null)
     | ({
         relationTo: 'media';
-        value: string | Media;
+        value: number | Media;
+      } | null)
+    | ({
+        relationTo: 'works';
+        value: number | Work;
       } | null);
   globalSlug?: string | null;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   updatedAt: string;
   createdAt: string;
@@ -207,10 +302,10 @@ export interface PayloadLockedDocument {
  * via the `definition` "payload-preferences".
  */
 export interface PayloadPreference {
-  id: string;
+  id: number;
   user: {
     relationTo: 'users';
-    value: string | User;
+    value: number | User;
   };
   key?: string | null;
   value?:
@@ -230,7 +325,7 @@ export interface PayloadPreference {
  * via the `definition` "payload-migrations".
  */
 export interface PayloadMigration {
-  id: string;
+  id: number;
   name?: string | null;
   batch?: number | null;
   updatedAt: string;
@@ -279,6 +374,75 @@ export interface MediaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "works_select".
+ */
+export interface WorksSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  tagline?: T;
+  hrefOverride?: T;
+  coverImage?: T;
+  coverSrcFallback?: T;
+  coverAlt?: T;
+  heroImage?: T;
+  heroSrcFallback?: T;
+  heroAlt?: T;
+  bannerImage?: T;
+  bannerSrcFallback?: T;
+  bannerAlt?: T;
+  gallery?:
+    | T
+    | {
+        image?: T;
+        srcFallback?: T;
+        alt?: T;
+        ratio?: T;
+        id?: T;
+      };
+  overviewHeading?: T;
+  overviewParagraphs?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  scopeThumb?: T;
+  scopeThumbFallback?: T;
+  scopeThumbAlt?: T;
+  scopeItems?:
+    | T
+    | {
+        label?: T;
+        id?: T;
+      };
+  sections?:
+    | T
+    | {
+        sectionKey?: T;
+        label?: T;
+        layout?: T;
+        paragraphs?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        images?:
+          | T
+          | {
+              image?: T;
+              srcFallback?: T;
+              alt?: T;
+              ratio?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -316,6 +480,568 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
   batch?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hero".
+ */
+export interface Hero {
+  id: number;
+  headlineLines: {
+    line: string;
+    id?: string | null;
+  }[];
+  media?: {
+    image?: (number | null) | Media;
+    imageAlt?: string | null;
+    video?: (number | null) | Media;
+    videoLabel?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about".
+ */
+export interface About {
+  id: number;
+  heading: string;
+  brandNames: {
+    name: string;
+    id?: string | null;
+  }[];
+  cycleIntervalMs: number;
+  statements: {
+    statementId: string;
+    text: string;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work".
+ */
+export interface Work1 {
+  id: number;
+  heading: string;
+  rows: {
+    rowKey?: string | null;
+    layout: 'split' | 'full';
+    projects: {
+      projectKey?: string | null;
+      brandName: string;
+      video?: (number | null) | Media;
+      videoSrcFallback?: string | null;
+      tags: {
+        label: string;
+        id?: string | null;
+      }[];
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  moreWork: {
+    label: string;
+    items: {
+      itemKey?: string | null;
+      title: string;
+      image?: (number | null) | Media;
+      imageSrcFallback?: string | null;
+      href: string;
+      id?: string | null;
+    }[];
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials".
+ */
+export interface Testimonial {
+  id: number;
+  label: string;
+  slides: {
+    slideKey?: string | null;
+    brand: string;
+    quote: string;
+    author: {
+      name: string;
+      role: string;
+      avatar?: (number | null) | Media;
+      avatarSrcFallback?: string | null;
+    };
+    media: {
+      type: 'video' | 'image';
+      file?: (number | null) | Media;
+      srcFallback?: string | null;
+      poster?: (number | null) | Media;
+      posterFallback?: string | null;
+    };
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation".
+ */
+export interface Navigation {
+  id: number;
+  brand: {
+    name: string;
+    href: string;
+  };
+  links: {
+    linkKey?: string | null;
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  cta: {
+    label: string;
+    href: string;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer".
+ */
+export interface Footer {
+  id: number;
+  locationsHeading: string;
+  locations: {
+    locationKey?: string | null;
+    city: string;
+    addressLine1: string;
+    addressLine2: string;
+    timeZone: string;
+    id?: string | null;
+  }[];
+  taglinePrimary: string;
+  taglineSecondary: string;
+  navLinks: {
+    linkKey?: string | null;
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  socialLinks: {
+    linkKey?: string | null;
+    label: string;
+    href: string;
+    external?: boolean | null;
+    id?: string | null;
+  }[];
+  contactLabel: string;
+  contactEmail: string;
+  legalLinks: {
+    linkKey?: string | null;
+    label: string;
+    href: string;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page".
+ */
+export interface AboutPage {
+  id: number;
+  scenes: {
+    word: string;
+    cards: {
+      image?: (number | null) | Media;
+      srcFallback?: string | null;
+      x: number;
+      y: number;
+      w: number;
+      ar: number;
+      front?: boolean | null;
+      mobile?: boolean | null;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  statement: {
+    t: string;
+    muted?: boolean | null;
+    id?: string | null;
+  }[];
+  statementVideo?: (number | null) | Media;
+  statementVideoFallback?: string | null;
+  industriesIntro: {
+    t: string;
+    muted?: boolean | null;
+    id?: string | null;
+  }[];
+  industries: {
+    label: string;
+    image?: (number | null) | Media;
+    srcFallback?: string | null;
+    id?: string | null;
+  }[];
+  brands: {
+    name: string;
+    id?: string | null;
+  }[];
+  services: {
+    title: string;
+    video?: (number | null) | Media;
+    videoFallback?: string | null;
+    items: {
+      label: string;
+      id?: string | null;
+    }[];
+    id?: string | null;
+  }[];
+  teamIntro: {
+    t: string;
+    muted?: boolean | null;
+    id?: string | null;
+  }[];
+  team: {
+    name: string;
+    role: string;
+    image?: (number | null) | Media;
+    srcFallback?: string | null;
+    href?: string | null;
+    id?: string | null;
+  }[];
+  rosterTitle: {
+    line: string;
+    id?: string | null;
+  }[];
+  rosterBg?: (number | null) | Media;
+  rosterBgFallback?: string | null;
+  roster: {
+    label: string;
+    image?: (number | null) | Media;
+    srcFallback?: string | null;
+    id?: string | null;
+  }[];
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "hero_select".
+ */
+export interface HeroSelect<T extends boolean = true> {
+  headlineLines?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  media?:
+    | T
+    | {
+        image?: T;
+        imageAlt?: T;
+        video?: T;
+        videoLabel?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about_select".
+ */
+export interface AboutSelect<T extends boolean = true> {
+  heading?: T;
+  brandNames?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  cycleIntervalMs?: T;
+  statements?:
+    | T
+    | {
+        statementId?: T;
+        text?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work_select".
+ */
+export interface WorkSelect<T extends boolean = true> {
+  heading?: T;
+  rows?:
+    | T
+    | {
+        rowKey?: T;
+        layout?: T;
+        projects?:
+          | T
+          | {
+              projectKey?: T;
+              brandName?: T;
+              video?: T;
+              videoSrcFallback?: T;
+              tags?:
+                | T
+                | {
+                    label?: T;
+                    id?: T;
+                  };
+              id?: T;
+            };
+        id?: T;
+      };
+  moreWork?:
+    | T
+    | {
+        label?: T;
+        items?:
+          | T
+          | {
+              itemKey?: T;
+              title?: T;
+              image?: T;
+              imageSrcFallback?: T;
+              href?: T;
+              id?: T;
+            };
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "testimonials_select".
+ */
+export interface TestimonialsSelect<T extends boolean = true> {
+  label?: T;
+  slides?:
+    | T
+    | {
+        slideKey?: T;
+        brand?: T;
+        quote?: T;
+        author?:
+          | T
+          | {
+              name?: T;
+              role?: T;
+              avatar?: T;
+              avatarSrcFallback?: T;
+            };
+        media?:
+          | T
+          | {
+              type?: T;
+              file?: T;
+              srcFallback?: T;
+              poster?: T;
+              posterFallback?: T;
+            };
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "navigation_select".
+ */
+export interface NavigationSelect<T extends boolean = true> {
+  brand?:
+    | T
+    | {
+        name?: T;
+        href?: T;
+      };
+  links?:
+    | T
+    | {
+        linkKey?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        href?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "footer_select".
+ */
+export interface FooterSelect<T extends boolean = true> {
+  locationsHeading?: T;
+  locations?:
+    | T
+    | {
+        locationKey?: T;
+        city?: T;
+        addressLine1?: T;
+        addressLine2?: T;
+        timeZone?: T;
+        id?: T;
+      };
+  taglinePrimary?: T;
+  taglineSecondary?: T;
+  navLinks?:
+    | T
+    | {
+        linkKey?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  socialLinks?:
+    | T
+    | {
+        linkKey?: T;
+        label?: T;
+        href?: T;
+        external?: T;
+        id?: T;
+      };
+  contactLabel?: T;
+  contactEmail?: T;
+  legalLinks?:
+    | T
+    | {
+        linkKey?: T;
+        label?: T;
+        href?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "about-page_select".
+ */
+export interface AboutPageSelect<T extends boolean = true> {
+  scenes?:
+    | T
+    | {
+        word?: T;
+        cards?:
+          | T
+          | {
+              image?: T;
+              srcFallback?: T;
+              x?: T;
+              y?: T;
+              w?: T;
+              ar?: T;
+              front?: T;
+              mobile?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  statement?:
+    | T
+    | {
+        t?: T;
+        muted?: T;
+        id?: T;
+      };
+  statementVideo?: T;
+  statementVideoFallback?: T;
+  industriesIntro?:
+    | T
+    | {
+        t?: T;
+        muted?: T;
+        id?: T;
+      };
+  industries?:
+    | T
+    | {
+        label?: T;
+        image?: T;
+        srcFallback?: T;
+        id?: T;
+      };
+  brands?:
+    | T
+    | {
+        name?: T;
+        id?: T;
+      };
+  services?:
+    | T
+    | {
+        title?: T;
+        video?: T;
+        videoFallback?: T;
+        items?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        id?: T;
+      };
+  teamIntro?:
+    | T
+    | {
+        t?: T;
+        muted?: T;
+        id?: T;
+      };
+  team?:
+    | T
+    | {
+        name?: T;
+        role?: T;
+        image?: T;
+        srcFallback?: T;
+        href?: T;
+        id?: T;
+      };
+  rosterTitle?:
+    | T
+    | {
+        line?: T;
+        id?: T;
+      };
+  rosterBg?: T;
+  rosterBgFallback?: T;
+  roster?:
+    | T
+    | {
+        label?: T;
+        image?: T;
+        srcFallback?: T;
+        id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
