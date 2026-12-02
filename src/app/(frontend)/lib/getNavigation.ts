@@ -11,6 +11,7 @@ const FALLBACK_NAVIGATION_DATA: NavigationData = {
     { id: '1', label: 'Home', href: '/' },
     { id: '2', label: 'Works', href: '/works' },
     { id: '3', label: 'About', href: '/about' },
+    { id: '4', label: 'Services', href: '/services' },
   ],
   cta: {
     label: 'Start a project',
