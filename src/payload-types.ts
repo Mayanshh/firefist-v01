@@ -97,6 +97,7 @@ export interface Config {
     navigation: Navigation;
     footer: Footer;
     'about-page': AboutPage;
+    'services-page': ServicesPage;
   };
   globalsSelect: {
     hero: HeroSelect<false> | HeroSelect<true>;
@@ -106,6 +107,7 @@ export interface Config {
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     footer: FooterSelect<false> | FooterSelect<true>;
     'about-page': AboutPageSelect<false> | AboutPageSelect<true>;
+    'services-page': ServicesPageSelect<false> | ServicesPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -733,6 +735,98 @@ export interface AboutPage {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page".
+ */
+export interface ServicesPage {
+  id: string;
+  hero?: {
+    /**
+     * Small label top-left, shown as (Services).
+     */
+    label?: string | null;
+    /**
+     * One row per display line. Splitting the headline here stops the huge type from wrapping unpredictably.
+     */
+    lines?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    intro?: string | null;
+  };
+  /**
+   * Each service becomes one full-screen panel. Order here = order on the page.
+   */
+  services?:
+    | {
+        title: string;
+        /**
+         * Anchor id (/services#your-slug). Leave empty to generate it from the title.
+         */
+        slug?: string | null;
+        /**
+         * Optional. How the big title breaks across lines. Empty = split automatically.
+         */
+        titleLines?:
+          | {
+              text: string;
+              id?: string | null;
+            }[]
+          | null;
+        description: string;
+        deliverables?:
+          | {
+              label: string;
+              id?: string | null;
+            }[]
+          | null;
+        tone?: ('light' | 'dark' | 'muted') | null;
+        shape?: ('rings' | 'morph' | 'grid' | 'orbit' | 'steps') | null;
+        id?: string | null;
+      }[]
+    | null;
+  process?: {
+    label?: string | null;
+    /**
+     * One row per display line. Splitting the headline here stops the huge type from wrapping unpredictably.
+     */
+    lines?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    steps?:
+      | {
+          title: string;
+          text?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  cta?: {
+    label?: string | null;
+    /**
+     * One row per display line. Splitting the headline here stops the huge type from wrapping unpredictably.
+     */
+    lines?:
+      | {
+          text: string;
+          id?: string | null;
+        }[]
+      | null;
+    linkLabel?: string | null;
+    /**
+     * Route (/contact) or mailto:/https:// link.
+     */
+    href?: string | null;
+  };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "hero_select".
  */
 export interface HeroSelect<T extends boolean = true> {
@@ -1038,6 +1132,80 @@ export interface AboutPageSelect<T extends boolean = true> {
         image?: T;
         srcFallback?: T;
         id?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "services-page_select".
+ */
+export interface ServicesPageSelect<T extends boolean = true> {
+  hero?:
+    | T
+    | {
+        label?: T;
+        lines?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        intro?: T;
+      };
+  services?:
+    | T
+    | {
+        title?: T;
+        slug?: T;
+        titleLines?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        description?: T;
+        deliverables?:
+          | T
+          | {
+              label?: T;
+              id?: T;
+            };
+        tone?: T;
+        shape?: T;
+        id?: T;
+      };
+  process?:
+    | T
+    | {
+        label?: T;
+        lines?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        steps?:
+          | T
+          | {
+              title?: T;
+              text?: T;
+              id?: T;
+            };
+      };
+  cta?:
+    | T
+    | {
+        label?: T;
+        lines?:
+          | T
+          | {
+              text?: T;
+              id?: T;
+            };
+        linkLabel?: T;
+        href?: T;
       };
   updatedAt?: T;
   createdAt?: T;

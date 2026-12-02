@@ -15,6 +15,7 @@ import { Navigation } from './globals/Navigation'
 import { Footer } from './globals/Footer'
 import { AboutPage } from './globals/AboutPage'
 import { Works } from './collections/Works'
+import { ServicesPage } from './globals/ServicesPage'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -27,7 +28,7 @@ export default buildConfig({
     },
   },
   collections: [Users, Media , Works],
-  globals : [ Hero , About , Work , Testimonials , Navigation , Footer , AboutPage ],
+  globals : [ Hero , About , Work , Testimonials , Navigation , Footer , AboutPage , ServicesPage ],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {

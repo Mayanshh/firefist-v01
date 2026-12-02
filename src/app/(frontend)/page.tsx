@@ -2,6 +2,7 @@ import { Hero } from "@/sections/hero/Hero";
 import About from "@/sections/about";
 import Work from "@/sections/work";
 import Testimonials from "@/sections/testimonials/Testimonials";
+import Services from "./sections/services-page";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <Hero />
       <About />
       <Work />
+      <Services />
       <Testimonials />
     </div>
   );
